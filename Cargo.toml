@@ -1,11 +1,12 @@
 [package]
 name = "agent-session-picker"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Pick and resume local coding agent sessions in the original working directory."
 license = "MIT"
 repository = "https://github.com/rexllz/agent-session-picker"
 keywords = ["session", "codex", "claude", "opencode", "terminal"]
+categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
 name = "session"
@@ -14,7 +15,7 @@ path = "src/main.rs"
 [dependencies]
 console = { version = "0.16", default-features = false, features = ["std", "unicode-width"] }
 percent-encoding = "2"
-rusqlite = "0.37"
+rusqlite = { version = "0.44", default-features = false }
 serde_json = "1"
 
 [dev-dependencies]

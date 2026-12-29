@@ -10,10 +10,12 @@ picker previews the exact command and folder before you press Enter.
 
 Tested on Linux. Use recent stable Rust, pkg-config and SQLite development
 files with JSON support. On Debian or Ubuntu install `pkg-config libsqlite3-dev`.
-On Arch install `pkgconf sqlite`. Only the CLI you resume needs to be on PATH.
+On Arch install `pkgconf sqlite`. Use SQLite 3.54.0 or later, or a distribution
+build with the [security fix](SECURITY.md) backported. Only the CLI you
+resume needs to be on PATH.
 
 ```sh
-cargo install --locked --git https://github.com/rexllz/agent-session-picker --tag v0.1.0
+cargo install --locked --git https://github.com/rexllz/agent-session-picker --tag v0.1.1
 session list --dry-run
 ```
 
@@ -80,4 +82,4 @@ Run `cargo fmt --check`, `cargo test --locked` and
 `cargo clippy --locked --all-targets -- -D warnings`. Use fictional data
 when adding support for a new record format.
 
-[MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [MIT license](LICENSE)
