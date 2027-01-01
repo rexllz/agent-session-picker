@@ -1,10 +1,24 @@
-# Agent Session Picker
+<h1 align="center"><img src="docs/banner.svg" alt="Agent Session Picker. Find an old coding session and pick up where you left off." width="100%"></h1>
 
-Run **`session`** to find a coding conversation and continue it in its original
-working directory. Search by saved name, topic, CLI, directory or ID. The
-picker previews the exact command and folder before you press Enter.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b76b8" alt="License: MIT"></a>
+  <a href="https://github.com/rexllz/agent-session-picker/releases/latest"><img src="https://img.shields.io/github/v/release/rexllz/agent-session-picker?label=release&amp;color=2f8f5b" alt="Latest release"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/platform-Linux-3d6f86" alt="Platform: Linux"></a>
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/language-Rust-c2562d" alt="Written in Rust"></a>
+  <a href="https://github.com/rexllz/agent-session-picker/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/rexllz/agent-session-picker/checks.yml?branch=main&amp;label=checks" alt="Automated checks"></a>
+</p>
 
-![Terminal picker with five fictional conversations](docs/session.png)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#find-a-conversation">Examples</a> ·
+  <a href="#what-it-reads">Supported tools</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+## What is Agent Session Picker?
+
+Find a coding session by name, topic or folder. Run `session` to preview
+the command and resume in the original tool and working directory.
 
 ## Install
 
@@ -14,14 +28,21 @@ On Arch install `pkgconf sqlite`. Use SQLite 3.54.0 or later, or a distribution
 build with the [security fix](SECURITY.md) backported. Only the CLI you
 resume needs to be on PATH.
 
+Check `command -v session` first. If another tool already uses that name,
+install with `--root DIR` and call `DIR/bin/session` explicitly.
+
 ```sh
-cargo install --locked --git https://github.com/rexllz/agent-session-picker --tag v0.1.1
+cargo install --locked --tag v0.1.1 \
+  --git https://github.com/rexllz/agent-session-picker
 session list --dry-run
 ```
 
-The executable is named `session`. If that name is taken, use a separate
-`cargo install --root DIR` and invoke `DIR/bin/session`. Use
-`cargo uninstall agent-session-picker` to remove the default installation.
+In a terminal, select a session and press **Enter** to print its command
+without launching it. An empty history shows `No matching sessions.`
+Run `session` without the flag to select and resume a conversation.
+Remove the default installation with `cargo uninstall agent-session-picker`.
+
+![Terminal picker with five fictional conversations](docs/session.png)
 
 ## Find a conversation
 
@@ -83,3 +104,10 @@ Run `cargo fmt --check`, `cargo test --locked` and
 when adding support for a new record format.
 
 [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [MIT license](LICENSE)
+
+Copyright (c) 2026 rexllz. Keep the license notice when you redistribute the code.
+If you build on it, please credit it with a link:
+
+```md
+Based on [agent-session-picker](https://github.com/rexllz/agent-session-picker) by rexllz
+```
