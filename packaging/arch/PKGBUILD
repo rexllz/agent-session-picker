@@ -1,0 +1,39 @@
+# Maintainer: rexllz <rexllz at users dot noreply dot github dot com>
+pkgname=agent-session-picker
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Find and resume coding agent sessions of Claude Code, Codex, Antigravity CLI, Grok Build and OpenCode"
+arch=('x86_64')
+url="https://github.com/rexllz/agent-session-picker"
+license=('MIT')
+depends=('glibc' 'libgcc' 'sqlite')
+makedepends=('cargo')
+# Without it makepkg also installs agent-session-picker-debug, which stays behind when the package is removed.
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('08a59a588572bd0e766851f344540218e90402e488076ebe99103aa807425656')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/session -t "$pkgdir/usr/bin/"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname/"
+  install -Dm644 README.md SECURITY.md -t "$pkgdir/usr/share/doc/$pkgname/"
+}

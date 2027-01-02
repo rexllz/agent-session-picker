@@ -42,6 +42,20 @@ without launching it. An empty history shows `No matching sessions.`
 Run `session` without the flag to select and resume a conversation.
 Remove the default installation with `cargo uninstall agent-session-picker`.
 
+### Arch Linux package
+
+To let pacman manage the picker, build a package:
+
+```sh
+sudo pacman -S --needed git base-devel
+git clone --depth 1 https://github.com/rexllz/agent-session-picker.git
+cd agent-session-picker/packaging/arch
+makepkg -si
+```
+
+[The recipe](packaging/arch/PKGBUILD) compiles the released version as your user, runs its tests and then asks for your password to install it.
+Remove it with `sudo pacman -R agent-session-picker`.
+
 ![Terminal picker with five fictional conversations](docs/session.png)
 
 ## Find a conversation
